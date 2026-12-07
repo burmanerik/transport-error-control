@@ -1,0 +1,146 @@
+[
+  {
+    "figure": "Fig1BW",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      1980
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig1Color",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      1980
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig2BW",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      2040
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig2Color",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      2040
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig3BW",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      2220
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig3Color",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      2220
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig4BW",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      3900
+    ],
+    "pixels_equal_to_submission": false
+  },
+  {
+    "figure": "Fig4Color",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      3900
+    ],
+    "pixels_equal_to_submission": false
+  },
+  {
+    "figure": "Fig5BW",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      5100
+    ],
+    "pixels_equal_to_submission": false
+  },
+  {
+    "figure": "Fig5Color",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      5100
+    ],
+    "pixels_equal_to_submission": false
+  },
+  {
+    "figure": "Fig6BW",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      4260
+    ],
+    "pixels_equal_to_submission": true
+  },
+  {
+    "figure": "Fig6Color",
+    "dpi": [
+      600.0,
+      600.0
+    ],
+    "size": [
+      4200,
+      4260
+    ],
+    "pixels_equal_to_submission": true
+  }
+]

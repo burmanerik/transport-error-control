@@ -1,0 +1,55 @@
+{
+  "environment": {
+    "python": "3.13.12",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.4.2",
+    "scipy": "1.18.0",
+    "matplotlib": "3.10.8",
+    "Pillow": "12.1.1"
+  },
+  "transport": {
+    "scalar": {
+      "affine_max_error": 2.6645352591003757e-15,
+      "energy_relative_defect": 1.316065547892311e-16,
+      "penalty_scaling_defect": 1.0991506131849134e-16
+    },
+    "system": {
+      "affine_max_error": 1.3322676295501878e-15,
+      "energy_relative_defect": 3.841990494428017e-16,
+      "penalty_scaling_defect": 1.8360318037339038e-16
+    }
+  },
+  "cip": {
+    "affine_patch_mu_1": 3.1086244689504383e-15,
+    "affine_patch_mu_0": 1.7763568394002505e-15,
+    "affine_patch_mu_-1": 2.220446049250313e-15,
+    "correction_equation_relative_defect": 7.866721405713077e-16,
+    "quadratic_recovery_patch_error": 7.105427357601002e-15
+  },
+  "convection_diffusion": {
+    "1.0": 9.769962616701378e-15,
+    "0.01": 1.7763568394002505e-15,
+    "0.0": 5.773159728050814e-15
+  },
+  "kernel_value_change": 1.1102230246251565e-16,
+  "kernel_gradient_change": 5.273559366969494e-16,
+  "curved_quadratic_patch": {
+    "solution_error": 4.583000645652646e-13,
+    "algebraic_residual": 4.663680959430773e-14,
+    "recovery_error": 7.105427357601002e-15
+  },
+  "saved_certificate_summary": [
+    {
+      "eps": 0.01,
+      "dofs": 11710,
+      "theta": 0.264674309254786,
+      "certified_half": true
+    },
+    {
+      "eps": 1e-08,
+      "dofs": 35929,
+      "theta": 0.9034317960821215,
+      "certified_half": false
+    }
+  ]
+}

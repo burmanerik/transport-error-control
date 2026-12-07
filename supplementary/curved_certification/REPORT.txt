@@ -1,0 +1,131 @@
+CURVED-LAYER CERTIFICATION: SEPARATE NUMERICAL EXPERIMENT
+24 October 2026. Supporting numerical experiment for Section 8.8.
+
+Question and test
+-----------------
+Can the continuous-residual certification in Section 7 succeed for the curved
+layer of Burman (2009)? The fixed coarse field is the 81-unknown P1 CIP solution.
+For an auxiliary conforming field v, calculate d = ||v-u_H|| and Delta = M(v).
+The test Delta/d <= 1/3 certifies at least half-contraction relative to u_H,
+and [max(0,d-Delta), d+Delta] encloses the coarse L2 error. No exact solution
+or saturation assumption enters the acceptance test or adaptive marking.
+The exact solution is used only to measure actual errors for this experiment.
+
+A fixed, explicitly justified stability weight
+--------------------------------------------
+The velocity and reaction are those of the manuscript's curved-layer example:
+beta=(y+1,-x)/r, r=sqrt(x^2+(y+1)^2), mu=0.1, div(beta)=0.
+Let t(x,y)=r*atan(x/(y+1)); beta.grad(t)=1 and
+0 <= t <= T = pi/(2*sqrt(2)) on the unit square.
+Use eta=1.8*t and rho=exp(-eta). Then kappa=mu+1.8/2=1 and
+rho_min=exp(-1.8*T). This gives
+  Delta^2 = exp(1.8*T) [ integral rho*(Lv)^2
+                          + integral_inflow rho*|beta.n|*(g-v)^2 ].
+This is the manuscript's continuous stability bound. It includes the full
+bulk and inflow defects. The weight is fixed independently of the solution.
+The unweighted bound, with kappa=0.1, is also retained in the result files.
+
+Auxiliary constructions
+-----------------------
+1. The existing enriched P1 CIP solutions, on uniform and CIP-adapted meshes.
+2. Continuous P2 recovery: retain vertex values; fit a quadratic by scaled
+   least squares to each vertex's 12 nearest vertices; average the two endpoint
+   predictions for each edge midpoint. Shared edge values ensure conformity.
+   This is a geometric patch-recovery variant, not the regular-grid 3x3 stencil
+   used in the manuscript's earlier oscillatory examples. It reproduces
+   quadratics, but no superconvergence property is assumed.
+3. A global continuous P2 least-squares solve minimizing Delta^2. This is an
+   additional global solve, not local recovery. It implements the alternative
+   residual-minimizing auxiliary construction already described in Section 7.
+4. Adaptive P2 residual minimization, marking a smallest descending set of
+   element contributions carrying at least half of Delta^2. This uses the
+   unweighted-in-h certification residual, not the CIP adaptation indicator.
+   Conforming longest-edge bisection closes the marked edges. Stop at a passing
+   test, 20 solves, or the first mesh with at least 30000 P2 unknowns.
+
+Results: Delta/d (passing threshold 0.333333)
+-------------------------------------------
+                                                width 0.01   width 1e-8
+Enriched CIP, uniform, 16641 unknowns               3.91579     14.29453
+Local P2 recovery of that CIP solution             7.08132     42.16442
+Global P2 residual minimization, 66049 unknowns     0.23219      0.98224
+Adaptive P2 residual minimization                  0.26467      0.90343
+Adaptive P2 unknowns                               11710        35929
+
+On the final pre-existing CIP-adapted meshes, ordinary CIP and local recovery
+also fail: ratios 5.039/9.508 for width 0.01 and 27.559/58.013 for width 1e-8.
+Thus local polynomial recovery does not help this layer problem in the tested
+implementation. The smaller field errors of enriched CIP are insufficient:
+its strong residual remains too large for the relative test.
+
+Successful smooth-layer certificate
+----------------------------------
+For adaptive P2 residual minimization, width 0.01:
+  d = 0.364179644, Delta = 0.096388996, Delta/d = 0.264674309.
+  Coarse L2 error enclosure: [0.267790648, 0.460568640].
+  Actual coarse L2 error: 0.368450193.
+  Actual auxiliary L2 error: 0.027509247.
+  Certified contraction factor theta/(1-theta): about 0.360.
+The first successful adaptive test uses 11710 quadratic unknowns after
+13 auxiliary solves. A tested uniform space passes with 66049 unknowns.
+These are spatial sizes, not a claim about total runtime or optimal complexity.
+
+The certificate also transfers back to conventional CIP on the adaptive mesh.
+That CIP solution has 3048 unknowns. The discrepancy between it and the P2
+auxiliary field is 0.016783624, so
+  Delta_CIP = 0.096388996 + 0.016783624 = 0.113172619,
+  d_CIP = 0.366221077,
+  Delta_CIP/d_CIP = 0.309028143 < 1/3.
+This certifies half-contraction of the CIP solution itself. Its actual L2
+error is 0.021660927. Directly applying the majorant to that same CIP field
+would give Delta/d about 7.365, so the improved auxiliary field is essential
+for this successful verification.
+
+Unresolved sharp layer
+----------------------
+At the adaptive stopping mesh (35929 quadratic unknowns):
+  d = 0.502902467, Delta = 0.454338079, ratio = 0.903431796.
+  Coarse-error enclosure: [0.048564388, 0.957240546].
+  Actual coarse error: 0.550206331; auxiliary error: 0.173939978.
+The true contraction is about 0.316, but the test does not certify half-
+contraction. The bulk and inflow defects both remain material. This is a
+failure at the tested budget, not evidence that certification can never
+succeed. The unconditional enclosure remains valid.
+
+Interpretation
+--------------
+The certification mechanism works for the resolved smooth layer, but a cheap
+local quadratic recovery is not enough here. A global residual-minimizing
+auxiliary solve substantially reduces the defect, and an adaptive version
+reduces the spatial cost of successful verification. For the effectively
+sharp layer, practical error reduction occurs well before half-contraction
+can be verified by this majorant. This is the distinction between a useful
+error indicator and a successful relative certification test.
+
+Numerical validation
+--------------------
+Validation includes a manufactured quadratic P2 least-squares patch test,
+quadratic recovery and gradient checks, evaluation of the full continuous
+majorant with error quadrature orders 10 and 20, and reassembly/solution at
+orders 8 and 16 for the final adaptive fields. Boundary integration is split
+at the prescribed layer; the 1e-8 profile is not replaced by nodal samples.
+See validation_results.json for all numerical changes and residuals.
+The norms are evaluated in floating-point arithmetic. The mathematical test
+is certified by the continuous estimate, but the numerical integrations are
+verified by refinement, not by interval arithmetic.
+
+Files and reproduction
+----------------------
+certification_comparison.png / .svg: monochrome-safe comparison of the tests.
+all_results.csv and three *_results.json files: all 67 certificate evaluations.
+validation_results.json: independent validation measurements.
+inputs/: copies of the required pre-existing CIP solutions and mesh data.
+least_squares_*.npz and adaptive_*.npz: new auxiliary fields and meshes.
+
+From this folder, with Python, NumPy, SciPy and Matplotlib:
+  python run_certification.py
+  python residual_minimization.py
+  python adaptive_certification.py
+  python validate_certification.py
+  python MakeCertificationFigure.py
+The scripts and copied helpers are self-contained. No review file is edited.
